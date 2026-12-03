@@ -24,7 +24,8 @@
 #' @export
 uv.plot <- function(df, legend = T, legend_items = 0,
                     save = T, savepath, smooth = T,
-                    smooth_method = "spline"){
+                    smooth_method = "spline", spar = 0.5,
+                    p = 3, n = 17){
 
   if (length(legend_items) != ncol(df)-1 && legend_items != 0) {
     stop("Elements in legend do not match the number of plot elements. Make sure the legend matches the column names or do not add a legend argument.")
@@ -36,7 +37,7 @@ uv.plot <- function(df, legend = T, legend_items = 0,
     df_graph <- pivot_longer(df, -1)
   } else {
     df_graph <- df %>%
-      smoothen.uvvis(method = smooth_method) %>%
+      smoothen.uvvis(method = smooth_method, spar = spar, p = p, n = n) %>%
       pivot_longer(-1)
   }
 
