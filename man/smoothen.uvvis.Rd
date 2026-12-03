@@ -9,6 +9,12 @@ x and y are strings with the respective column names.
 \arguments{
 \item{df}{A data frame.}
 
+\item{method}{Smoothing method, either \code{sgolayfilt} or \code{spline}.}
+
+\item{p}{For \code{sgolayfilt}, polynomial order.}
+
+\item{n}{For \code{sgolayfilt}, filter length.}
+
 \item{spar}{Numerical value indicating amount of smoothing. See \code{\link{smooth.spline}}. Default is 0.5.}
 
 \item{xIndex}{Numerical value indicating location of the x-axis column. Default is first column.}
@@ -31,7 +37,7 @@ library(signal)
 df <- read.csv("eg_rough_curve.csv")
 
 # smoothen curves
-smoothen_data <- smoothen.uvvis(df, xIndex = 1, pivotLonger = T)
+smoothen_data <- smoothen.uvvis(df, method = "spline", spar = 0.5, xIndex = 1, pivotLonger = T)
 
 # plotting smoothen data
 ggplot(smoothen_data,
@@ -51,7 +57,7 @@ ggplot(smoothen_data,
             y = value,
             colour = name)) +
 geom_line(show.legend = F) +
-labs(x = "Wavelength (cm)", y = "Absorbance") +
+labs(x = "Wavelength (cm)", y = "extinction") +
 facet_wrap(~name) +
 theme_bw()
 }

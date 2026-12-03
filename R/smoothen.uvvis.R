@@ -8,7 +8,10 @@
 #'x and y are strings with the respective column names.
 #'
 #' @param df A data frame.
+#' @param method Smoothing method, either \code{sgolayfilt} or \code{spline}.
 #' @param spar Numerical value indicating amount of smoothing. See \code{\link{smooth.spline}}. Default is 0.5.
+#' @param p For \code{sgolayfilt}, polynomial order.
+#' @param n For \code{sgolayfilt}, filter length.
 #' @param xIndex Numerical value indicating location of the x-axis column. Default is first column.
 #' @param pivotLonger Logical value indicating whether the smoothen data frame should be pivoted for plotting. Default is F.
 #'
@@ -22,7 +25,7 @@
 #' df <- read.csv("eg_rough_curve.csv")
 #'
 #' # smoothen curves
-#' smoothen_data <- smoothen.uvvis(df, xIndex = 1, pivotLonger = T)
+#' smoothen_data <- smoothen.uvvis(df, method = "spline", spar = 0.5, xIndex = 1, pivotLonger = T)
 #'
 #' # plotting smoothen data
 #' ggplot(smoothen_data,
@@ -42,28 +45,36 @@
 #'             y = value,
 #'             colour = name)) +
 #' geom_line(show.legend = F) +
-#' labs(x = "Wavelength (cm)", y = "Absorbance") +
+#' labs(x = "Wavelength (cm)", y = "extinction") +
 #' facet_wrap(~name) +
 #' theme_bw()
 
 # function -------
 #' @export
 smoothen.uvvis <- function(df,
+                           method = "spline",
+                           p = 1, n = 51,
                            spar = 0.5,
                            xIndex = 1,
                            pivotLonger = F) {
 
-  sm_list <- map(df, signal::sgolayfilt, p = 3, n = 17)
-  # sm_list <- map(df, smooth.spline, spar = 0.5)
-  # smoothen curves (cols) and put in a list
+  if (method == "spline") {
+    sm_list <- map(df, smooth.spline, spar = spar)
+    # smoothen curves (cols) and put in a list
 
-  df_sm <- map(1:ncol(df),
-               function(x) sm_list[[colnames(df)[x]]][["y"]]) %>%
-    as.data.frame()
-  # extract smoothed data from the list above for each col of the df
+    df_sm <- map(1:ncol(df),
+                function(x) sm_list[[colnames(df)[x]]][["y"]]) %>%
+     as.data.frame()
+    # extract smoothed data from the list above for each col of the df
 
-  colnames(df_sm) <- colnames(df)
-  # change col names to original
+    colnames(df_sm) <- colnames(df)
+    # change col names to original
+
+  } else if (method == "sgolayfilt") {
+    df_sm <- map(df, signal::sgolayfilt, p = p, n = n) |> as.data.frame()
+
+  }
+
 
   df_sm[xIndex] <- df[xIndex]
   # change first column (x axis) to original because it got smoothed out too
