@@ -27,6 +27,7 @@ For plotting uv-vis data.
 }
 \examples{
 library(tidyverse)
+library(signal)
 library(myfunctions)
 
 
