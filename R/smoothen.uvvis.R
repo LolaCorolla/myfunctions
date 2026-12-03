@@ -53,7 +53,7 @@ smoothen.uvvis <- function(df,
                            xIndex = 1,
                            pivotLonger = F) {
 
-  sm_list <- map(df, sgolayfilt, p = 3, n = 17)
+  sm_list <- map(df, signal::sgolayfilt, p = 3, n = 17)
   # sm_list <- map(df, smooth.spline, spar = 0.5)
   # smoothen curves (cols) and put in a list
 
