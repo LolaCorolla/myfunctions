@@ -16,6 +16,8 @@
 #'
 #' @examples
 #' library(tidyverse)
+#' library(signal)
+#'
 #' # load example data
 #' df <- read.csv("eg_rough_curve.csv")
 #'
@@ -51,7 +53,8 @@ smoothen.uvvis <- function(df,
                            xIndex = 1,
                            pivotLonger = F) {
 
-  sm_list <- map(df, smooth.spline, spar = 0.5)
+  sm_list <- map(df, sgolayfilt, p = 3, n = 17)
+  # sm_list <- map(df, smooth.spline, spar = 0.5)
   # smoothen curves (cols) and put in a list
 
   df_sm <- map(1:ncol(df),

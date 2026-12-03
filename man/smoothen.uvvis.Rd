@@ -25,6 +25,8 @@ Can also provide a pivoted data frame for plotting various curves.
 }
 \examples{
 library(tidyverse)
+library(signal)
+
 # load example data
 df <- read.csv("eg_rough_curve.csv")
 
