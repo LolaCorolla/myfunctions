@@ -17,7 +17,11 @@ It takes a data frame pre-arranged in wavelength and absorbance columns and plot
 
 \item{savepath}{A string indicating path for saving.}
 
-\item{smooth}{A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{smoothen.uvvis} from this package to fit a cubic smoothing spline.}
+\item{smooth}{A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.}
+
+\item{smooth_method}{Smoothing method, either \code{sgolayfilt} for polynomial or \code{spline} for a cubic smoothing spline.}
+
+\item{spar}{Numerical value indicating amount of smoothing. See \code{\link{smooth.spline}}. Default is 0.5.}
 }
 \value{
 A plot.

@@ -10,7 +10,9 @@
 #' @param legend_items A vector string with the legend elements. The legend must of equal length as the number of columns.
 #' @param save Logical element for optional saving. Default is T.
 #' @param savepath A string indicating path for saving.
-#' @param smooth A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{smoothen.uvvis} from this package to fit a cubic smoothing spline.
+#' @param smooth A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.
+#' @param smooth_method Smoothing method, either \code{sgolayfilt} for polynomial or \code{spline} for a cubic smoothing spline.
+#' @param spar Numerical value indicating amount of smoothing. See \code{\link{smooth.spline}}. Default is 0.5.
 #'
 #' @return A plot.
 #'
@@ -34,14 +36,14 @@ uv.plot <- function(df, legend = T, legend_items = 0,
   }
 
   if (smooth == F) {
-    df_graph <- pivot_longer(df, -1)
+    df_graph <- tidyr::pivot_longer(df, -1)
   } else {
     df_graph <- df %>%
-      smoothen.uvvis(method = smooth_method, spar = spar, p = p, n = n) %>%
-      pivot_longer(-1)
+      myfunctions::smoothen.uvvis(method = smooth_method, spar = spar, p = p, n = n) %>%
+      tidyr::pivot_longer(-1)
   }
 
-  plt <- ggplot(df_graph,
+  plt <- ggplot2::ggplot(df_graph,
                 aes(x = nm,
                     y = value,
                     colour = name)) +
@@ -59,7 +61,7 @@ uv.plot <- function(df, legend = T, legend_items = 0,
     )
 
   if (save == T) {
-    ggsave(savepath, width = 4.5, height = 3, scale = 2)
+    ggplot2::ggsave(savepath, width = 4.5, height = 3, scale = 2)
   }
 
   plt

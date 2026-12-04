@@ -25,10 +25,10 @@
 #' df <- read.csv("eg_rough_curve.csv")
 #'
 #' # smoothen curves
-#' smoothen_data <- smoothen.uvvis(df, method = "spline", spar = 0.5, xIndex = 1, pivotLonger = T)
+#' smoothen_data <- myfunctions::smoothen.uvvis(df, method = "spline", spar = 0.5, xIndex = 1, pivotLonger = T)
 #'
 #' # plotting smoothen data
-#' ggplot(smoothen_data,
+#' ggplot2::ggplot(smoothen_data,
 #'         aes(x = XYDATA,
 #'             y = value,
 #'             colour = name)) +
@@ -36,11 +36,11 @@
 #' theme_bw()
 #'
 #' smoothen_data <- df[1:2]
-#' smoothen_data$smooth <- smoothen.uvvis(df[1:2], pivotLonger = F)[[2]]
-#' smoothen_data <- pivot_longer(smoothen_data, cols = !1)
+#' smoothen_data$smooth <- myfunctions::smoothen.uvvis(df[1:2], pivotLonger = F)[[2]]
+#' smoothen_data <- tidyr::pivot_longer(smoothen_data, cols = !1)
 #'
 #' # plotting side by side
-#' ggplot(smoothen_data,
+#' ggplot2::ggplot(smoothen_data,
 #'         aes(x = XYDATA,
 #'             y = value,
 #'             colour = name)) +
@@ -59,10 +59,10 @@ smoothen.uvvis <- function(df,
                            pivotLonger = F) {
 
   if (method == "spline") {
-    sm_list <- map(df, smooth.spline, spar = spar)
+    sm_list <- purrr::map(df, smooth.spline, spar = spar)
     # smoothen curves (cols) and put in a list
 
-    df_sm <- map(1:ncol(df),
+    df_sm <- purrr::map(1:ncol(df),
                 function(x) sm_list[[colnames(df)[x]]][["y"]]) %>%
      as.data.frame()
     # extract smoothed data from the list above for each col of the df
@@ -71,7 +71,7 @@ smoothen.uvvis <- function(df,
     # change col names to original
 
   } else if (method == "sgolayfilt") {
-    df_sm <- map(df, signal::sgolayfilt, p = p, n = n) |> as.data.frame()
+    df_sm <- purrr::map(df, signal::sgolayfilt, p = p, n = n) |> as.data.frame()
 
   }
 
@@ -80,7 +80,7 @@ smoothen.uvvis <- function(df,
   # change first column (x axis) to original because it got smoothed out too
 
   if (pivotLonger == T) {
-    df_sm <- pivot_longer(df_sm, cols = !all_of(xIndex))
+    df_sm <- tidyr::pivot_longer(df_sm, cols = !all_of(xIndex))
   } else {df_sm}
   # pivot longer for plotting of many curves
 }

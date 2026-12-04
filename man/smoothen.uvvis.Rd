@@ -37,10 +37,10 @@ library(signal)
 df <- read.csv("eg_rough_curve.csv")
 
 # smoothen curves
-smoothen_data <- smoothen.uvvis(df, method = "spline", spar = 0.5, xIndex = 1, pivotLonger = T)
+smoothen_data <- myfunctions::smoothen.uvvis(df, method = "spline", spar = 0.5, xIndex = 1, pivotLonger = T)
 
 # plotting smoothen data
-ggplot(smoothen_data,
+ggplot2::ggplot(smoothen_data,
         aes(x = XYDATA,
             y = value,
             colour = name)) +
@@ -48,11 +48,11 @@ geom_line() +
 theme_bw()
 
 smoothen_data <- df[1:2]
-smoothen_data$smooth <- smoothen.uvvis(df[1:2], pivotLonger = F)[[2]]
-smoothen_data <- pivot_longer(smoothen_data, cols = !1)
+smoothen_data$smooth <- myfunctions::smoothen.uvvis(df[1:2], pivotLonger = F)[[2]]
+smoothen_data <- tidyr::pivot_longer(smoothen_data, cols = !1)
 
 # plotting side by side
-ggplot(smoothen_data,
+ggplot2::ggplot(smoothen_data,
         aes(x = XYDATA,
             y = value,
             colour = name)) +

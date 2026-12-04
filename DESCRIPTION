@@ -12,7 +12,10 @@ Authors@R: c(
 Description: More about what it does (maybe more than one line).
     Continuation lines should be indented.
 Imports:
-    ggplot2
+    ggplot2,
+    purrr,
+    signal,
+    tidyr
 License: What license is it under?
 Encoding: UTF-8
 LazyData: true
