@@ -22,6 +22,10 @@ It takes a data frame pre-arranged in wavelength and absorbance columns and plot
 \item{smooth_method}{Smoothing method, either \code{sgolayfilt} for polynomial or \code{spline} for a cubic smoothing spline.}
 
 \item{spar}{Numerical value indicating amount of smoothing. See \code{\link{smooth.spline}}. Default is 0.5.}
+
+\item{p}{For \code{sgolayfilt}, polynomial order.}
+
+\item{n}{For \code{sgolayfilt}, filter length.}
 }
 \value{
 A plot.

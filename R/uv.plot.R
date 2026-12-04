@@ -13,6 +13,8 @@
 #' @param smooth A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.
 #' @param smooth_method Smoothing method, either \code{sgolayfilt} for polynomial or \code{spline} for a cubic smoothing spline.
 #' @param spar Numerical value indicating amount of smoothing. See \code{\link{smooth.spline}}. Default is 0.5.
+#' @param p For \code{sgolayfilt}, polynomial order.
+#' @param n For \code{sgolayfilt}, filter length.
 #'
 #' @return A plot.
 #'
