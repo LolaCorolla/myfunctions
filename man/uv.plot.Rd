@@ -11,7 +11,13 @@ It takes a data frame pre-arranged in wavelength and absorbance columns and plot
 
 \item{legend}{Logical vector indicating the inclusion of a legend in the plot.}
 
-\item{legend_items}{A vector string with the legend elements. The legend must of equal length as the number of columns.}
+\item{legend_items}{A string vector with the legend elements. The legend must of equal length as the number of columns.}
+
+\item{x_name}{A string vector indicating the x-axis name.}
+
+\item{y_name}{A string vector indicating the y-axis name.}
+
+\item{legend_name}{A string vector indicating the legend name.}
 
 \item{smooth}{A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.}
 

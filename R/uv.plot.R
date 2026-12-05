@@ -7,7 +7,10 @@
 #'
 #' @param df A data frame.
 #' @param legend Logical vector indicating the inclusion of a legend in the plot.
-#' @param legend_items A vector string with the legend elements. The legend must of equal length as the number of columns.
+#' @param legend_items A string vector with the legend elements. The legend must of equal length as the number of columns.
+#' @param x_name A string vector indicating the x-axis name.
+#' @param y_name A string vector indicating the y-axis name.
+#' @param legend_name A string vector indicating the legend name.
 #' @param save Logical element for optional saving. Default is T.
 #' @param savepath A string indicating path for saving.
 #' @param smooth A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.
