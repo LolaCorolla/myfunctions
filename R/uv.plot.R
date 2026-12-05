@@ -27,9 +27,10 @@
 # uv.plot function -------
 #' @export
 uv.plot <- function(df, legend = T, legend_items = 0,
-                    save = T, savepath, smooth = T,
-                    smooth_method = "spline", spar = 0.5,
-                    p = 3, n = 17){
+                    x_name, y_name, legend_name,
+                    smooth = T, smooth_method = "spline",
+                    spar = 0.5, p = 3, n = 17,
+                    save = T, savepath){
 
   if (length(legend_items) != ncol(df)-1 && legend_items != 0) {
     stop("Elements in legend do not match the number of plot elements. Make sure the legend matches the column names or do not add a legend argument.")
@@ -54,8 +55,9 @@ uv.plot <- function(df, legend = T, legend_items = 0,
       show.legend = legend
     ) +
     labs(
-      y = "Absorbance",
-      x = "Wavelength (nm)"
+      y = y_name,
+      x = x_name,
+      colour = legend_name
     ) +
     thesis.theme() +
     theme(

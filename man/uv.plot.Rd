@@ -13,10 +13,6 @@ It takes a data frame pre-arranged in wavelength and absorbance columns and plot
 
 \item{legend_items}{A vector string with the legend elements. The legend must of equal length as the number of columns.}
 
-\item{save}{Logical element for optional saving. Default is T.}
-
-\item{savepath}{A string indicating path for saving.}
-
 \item{smooth}{A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.}
 
 \item{smooth_method}{Smoothing method, either \code{sgolayfilt} for polynomial or \code{spline} for a cubic smoothing spline.}
@@ -26,6 +22,10 @@ It takes a data frame pre-arranged in wavelength and absorbance columns and plot
 \item{p}{For \code{sgolayfilt}, polynomial order.}
 
 \item{n}{For \code{sgolayfilt}, filter length.}
+
+\item{save}{Logical element for optional saving. Default is T.}
+
+\item{savepath}{A string indicating path for saving.}
 }
 \value{
 A plot.
