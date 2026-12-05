@@ -19,10 +19,6 @@ It takes a data frame pre-arranged in wavelength and absorbance columns and plot
 
 \item{legend_name}{A string vector indicating the legend name.}
 
-\item{y_min}{A numeric value indicating the min limit for y-axis.}
-
-\item{y_max}{A numeric value indicating the max limit for y-axis.}
-
 \item{smooth}{A logical vector indicating whether the curve should be smoothed, default is T. It uses \code{\link{smoothen.uvvis}} from this package.}
 
 \item{smooth_method}{Smoothing method, either \code{sgolayfilt} for polynomial or \code{spline} for a cubic smoothing spline.}

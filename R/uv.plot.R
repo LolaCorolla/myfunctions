@@ -10,8 +10,6 @@
 #' @param legend_items A string vector with the legend elements. The legend must of equal length as the number of columns.
 #' @param x_name A string vector indicating the x-axis name.
 #' @param y_name A string vector indicating the y-axis name.
-#' @param y_min A numeric value indicating the min limit for y-axis.
-#' @param y_max A numeric value indicating the max limit for y-axis.
 #' @param legend_name A string vector indicating the legend name.
 #' @param save Logical element for optional saving. Default is T.
 #' @param savepath A string indicating path for saving.
@@ -33,7 +31,6 @@
 #' @export
 uv.plot <- function(df, legend = T, legend_items = 0,
                     x_name, y_name, legend_name,
-                    y_min, y_max,
                     smooth = T, smooth_method = "spline",
                     spar = 0.5, p = 3, n = 17,
                     save = T, savepath){
@@ -59,9 +56,6 @@ uv.plot <- function(df, legend = T, legend_items = 0,
     geom_line(
       linewidth = 1,
       show.legend = legend
-    ) +
-    scale_y_continuous(
-      limits = c(y_min, y_max)
     ) +
     labs(
       y = y_name,
